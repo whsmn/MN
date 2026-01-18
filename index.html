@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>MN 🍎</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- FONT LUCU -->
+<link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&display=swap" rel="stylesheet">
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:'Cherry Bomb One', cursive;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:url('RedApple.jpg'); /* GANTI BACKGROUND DI SINI */
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* KARTU UTAMA */
+.canvas{
+  width:90%;
+  max-width:420px;
+  background:#E5BB71;
+  border-radius:28px;
+  padding:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.2);
+  text-align:center;
+  animation:fadeIn 2s ease;
+}
+
+/* TEKS */
+.title{
+  font-size:22px;
+  color:#8D1D11;
+}
+.subtitle{
+  font-size:13px;
+  color:#BF3118;
+  margin-bottom:10px;
+}
+
+/* FOTO */
+.image-box{
+  width:100%;
+  height:180px;
+  background:#ffe4e1;
+  border-radius:18px;
+  overflow:hidden;
+  margin-bottom:12px;
+  animation:floaty 2s ease-in-out infinite;
+}
+.image-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* BUTTON */
+button{
+  background:#8D1D11;
+  border:none;
+  color:#F7D69D;
+  padding:10px 22px;
+  border-radius:20px;
+  font-size:13px;
+  cursor:pointer;
+  transition:.3s;
+}
+button:hover{
+  background:#4d7a4d;
+}
+
+/* PAGE */
+.page2,.loading-page,.message-page{
+  display:none;
+}
+
+/* LINK */
+.link-btn{
+  display:block;
+  margin:10px 0;
+  padding:10px;
+  background:#A9A566;
+  color:white;
+  border-radius:18px;
+  text-decoration:none;
+  font-size:13px;
+}
+
+/* NOTE */
+.note-box{
+  background:#902418;
+  border-radius:25px;
+  padding:10px;
+  font-size:13px;
+  color:#F0EBCE;
+}
+
+/* WARNA TEKS LOADING PAGE */
+.loading-page h2,
+.loading-page p,
+.loading-page .done {
+  color: #8D1D11;
+}
+
+/* LOADING */.loading-bar{
+  width:100%;
+  height:14px;
+  background:#f7e1c6;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:inset 0 0 5px rgba(0,0,0,.2);
+}
+
+.bar{
+  width:0%;
+  height:100%;
+  background:linear-gradient(90deg,#8D1D11,#BF3118);
+  border-radius:20px;
+  position:relative;
+}
+
+.bar::after{
+  content:"📨"
+  position:absolute;
+  right:-18px;
+  top:-4px;
+  font-size:22px;
+  animation:sparkle .6s infinite alternate;
+}
+
+@keyframes sparkle{
+  from{transform:translateX(0);}
+  to{transform:translateX(-6px);}
+}
+
+.done{
+  color:#4d7a4d;
+  font-weight:bold;
+  margin-top:12px;
+  display:none;
+}
+
+/* POPUP */
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.35);
+  display:none;
+  justify-content:center;
+  align-items:center;
+}
+/* WARNA TEKS POPUP */
+.popup-card h3,
+.popup-card p {
+  color: #BF3118;
+}
+.popup-card{
+  width:90%;
+  max-width:320px;
+  background:white;
+  border-radius:24px;
+  padding:16px;
+  text-align:center;
+  animation:scaleIn .4s ease;
+}
+.popup-card img{
+  width:100%;
+  border-radius:16px;
+  margin:8px 0;
+}
+.choice{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+}
+.close{
+  float:right;
+  cursor:pointer;
+}
+
+/* ANIMASI */
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(10px);}
+  to{opacity:1;transform:translateY(0);}
+}
+@keyframes floaty{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-6px);}
+}
+@keyframes scaleIn{
+  from{transform:scale(.8);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="canvas">
+
+  <!-- PAGE 1 -->
+  <div id="page1">
+    <div class="title">Feel free, no rush at all! 🍎</div>
+    <div class="subtitle">Whenever you have a moment, could you let me know ur thoughts on this?</div>
+
+    <div class="image-box">
+      <img src="SnoopyRed.jpg">
+    </div>
+
+    <button onclick="toPage2()">LANJUT ➜</button>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div id="page2" class="page2"><iframe 
+  style="border-radius:12px" 
+  src="https://open.spotify.com/embed/track/0Ryd8975WihbObpp5cPW1t" 
+  width="100%" 
+  height="85" 
+  frameBorder="0" 
+  allowfullscreen="" 
+  allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+</iframe>
+
+
+    <div class="image-box">
+      <img src="ImDreaminYou.jpg">
+    </div>
+
+    <div class="note-box">
+     🎏 I’m totally, utterly, and completely fancying you, Just seeing your name pop up on my phone makes me smile.
+    </div>
+
+    <button onclick="startLoading()">Let's keep going! ➜</button>
+  </div>
+
+  <!-- LOADING --><div id="loading" class="loading-page">
+  <h2>📬 Sending file...</h2>
+  <p>Gimme a minute! File on it's way! </p>
+
+  <div class="loading-bar">
+    <div class="bar" id="bar"></div>
+  </div>
+
+  <div class="done" id="done">💌 Whoosh! 💨 File sent!</div>
+</div>
+
+  <!-- MESSAGE -->
+  <div id="message" class="message-page">
+    <h3 style="color:#CA2F11">💌 There's a note for you..</h3>
+    <button onclick="openPopup()">Wanna know what's inside?</button>
+  </div>
+
+</div>
+
+<!-- POPUP -->
+<div class="popup" id="popup">
+  <div class="popup-card">
+    <span class="close" onclick="closePopup()">✖</span>
+
+    <h3>🪅 The Special Message is...</h3>
+
+    <img src="LoveRedBus.jpg">
+
+    <p>
+      How much longer do i have to wait,<br>
+      Aya?
+    </p>
+
+    <div class="choice">
+      <button onclick="yesAnswer()">Soon, Just a little bit longer tho...💚</button>
+      <button onclick="noAnswer()">Forever 💔</button>
+    </div>
+  </div>
+</div>
+<script>
+function toPage2(){
+  page1.style.display="none";
+  page2.style.display="block";
+}
+
+function startLoading(){
+  page2.style.display="none";
+  loading.style.display="block";
+
+  let progress = 0;
+  bar.style.width = "0%";
+  done.style.display = "none";
+
+  let interval = setInterval(()=>{
+    if(progress >= 100){
+      clearInterval(interval);
+
+      done.style.display = "block";
+
+      setTimeout(()=>{
+        loading.style.display="none";
+        message.style.display="block";
+      },800);
+
+    } else {
+      progress += Math.random()*7;
+      bar.style.width = progress + "%";
+    }
+  },250);
+}
+
+function openPopup(){
+  popup.style.display="flex";
+}
+function closePopup(){
+  popup.style.display="none";
+}
+function yesAnswer(){
+  alert("I see, well take ur time and take it easy :D 🦥");
+}
+function noAnswer(){
+  alert("We're cooked fr.");
+}
+</script>
+
+</body>
+</html>
